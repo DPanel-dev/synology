@@ -34,7 +34,7 @@ jobs:
       artifact: ${{ steps.number.outputs.artifact }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
 
@@ -130,7 +130,7 @@ jobs:
           done
           (cd dist && sha256sum dpanel-{ce,pe}-{amd64,arm64}.spk > SHA256SUMS)
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ steps.number.outputs.artifact }}
           path: |
@@ -146,7 +146,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v8
         with:
           name: ${{ needs.build.outputs.artifact }}
           path: dist
